@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ede9fe;
+        }
+
+        #container{
+            background-color: whitesmoke;
+            width: 70vw;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20PX;
+            border-radius: 22px;
+
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            grid-template-rows: repeat(5,auto);
+            gap: 20px;
+            
+            color: rgb(44, 12, 73);
+
+            background-color: whitesmoke;
+            padding: 15px;
+            border-radius: 20px;
+        }
+        h1 , #total{
+            grid-column:1/6 ;
+            text-align: center;
+            color:  rgb(87, 29, 141);
+
+            background-color: white;
+            padding: 15px;
+            border-radius: 20px;
+        }
+        
+        #total{
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            
+        }
+        #add{
+            grid-column: 1/3;
+            background-color: white;
+            padding: 20px;
+            border-radius: 18px;
+        }
+        input , button{
+            
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 0;
+        }
+        input{
+            width: 90%;
+            background-color: #f3f4f6;
+
+        }
+        button{
+            background-color: rgb(82, 33, 127);
+            color:white;
+            font-weight: bold;
+            min-height: 44px;
+        }
+        
+        #list{
+            background-color: white;
+            padding: 20px;
+            border-radius: 18px;
+            grid-column: 3/6;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        li{
+            background-color: #f5f3ff;
+            padding: 10px 14px;
+            margin: 15px 0px;
+            border-radius: 12px;
+        }
+        @media(max-width:600px)
+        {
+            #add , #list{
+                grid-column: 1/2;
+                padding: 15px;
+            }
+            h1,#total{
+                grid-column: 1/2;
+
+            }
+            #container{
+                grid-template-columns: 1fr;
+                
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>Expense Tracker</h1>
+        <div id="total">
+            Total Expenses : ₹ 0
+        </div>
+
+        <div id="add">
+            <h3>Add Expenses</h3>
+            <input type="text" id="text" placeholder="Enter Expense" />
+            <input type="number" id="number" placeholder="Amount" />
+            <button onclick="add()">Add Expense</button>
+        </div>
+        <div id="list">
+            <h3>Expense List</h3>
+            <ul id="father">
+
+            </ul>
+        </div>
+    </div>
+    <script>
+        let expenses = [];
+        let total = 0;
+        function add()
+        {
+            let name = document.getElementById("text").value;
+            let amount = Number(document.getElementById("number").value);
+            expenses.push(name+" - ₹"+amount);
+            total = total + amount;
+            
+            document.getElementById("text").value ="";
+            document.getElementById("number").value ="";
+            show();
+            
+        }
+        function show()
+        {
+            let ul = document.getElementById("father");
+            ul.innerHTML = "";
+            for(let i = 0; i<expenses.length; i++)
+            {
+                let li = document.createElement("li");
+                li.innerText = expenses[i];
+                ul.appendChild(li);
+            }
+            let box = document.getElementById("total");
+            box.innerText = " Total Expenses : ₹"+total;
+        }
+    </script>
+</body>
+</html>
